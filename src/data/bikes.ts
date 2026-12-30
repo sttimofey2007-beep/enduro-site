@@ -1,4 +1,4 @@
-import { getBikeImage, getBikeImages } from './bikeImages'
+import { getBikeImages } from './bikeImages'
 export type BikeType = 'pitbike' | 'kids' | 'minicross' | 'soft' | 'hard' | 'rally' | 'dual' | 'tour' | 'retro' | 'trial'
 
 export type Bike = {
