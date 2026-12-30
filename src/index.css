@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080808;
+  --color-bg-soft: #0f0b09;
+  --color-brown: #2a1d16;
+  --color-brown-light: #3d2a20;
+  --color-glass: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(255, 255, 255, 0.12);
+  --color-accent: #d97706;
+  --color-accent-2: #92400e;
+  --color-text: #f5f5f4;
+  --color-muted: #a8a29e;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217, 119, 6, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(61, 42, 32, 0.35), transparent 60%),
+    var(--color-bg);
+}
+/* Шрифт для заголовков */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Логотип / бейджи / кнопки — тоже Unbounded, но чуть мягче */
+.logo-font {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Градиентный текст (уже был) */
+.gradient-text {
+  background: linear-gradient(90deg, #f5f5f4 0%, #d97706 50%, #92400e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Стекло */
+.glass {
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(20, 14, 11, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Градиентный текст */
+.gradient-text {
+  background: linear-gradient(90deg, #f5f5f4 0%, #d97706 50%, #92400e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Скроллбар */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #3d2a20; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
+/* === Кнопка "Погнали катем" === */
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b00, #ff3d00);
+  color: #fff;
+  border: none;
+  padding: 16px 42px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 24px rgba(255, 61, 0, .35);
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(255, 61, 0, .5);
+}
+.btn-primary:active { transform: scale(.98); }
+
+/* === Модальное окно === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  z-index: 1000;
+  padding: 20px;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background: #14161a;
+  color: #e8e8e8;
+  width: min(860px, 100%);
+  max-height: 88vh;
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(40px) scale(.96);
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+}
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color .2s, transform .2s;
+}
+.modal-close:hover { color: #ff6b00; transform: rotate(90deg); }
+
+.modal-title {
+  font-size: 1.6rem;
+  margin: 0 0 20px;
+  background: linear-gradient(90deg, #ff6b00, #ffd000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.modal-body {
+  overflow-y: auto;
+  max-height: calc(88vh - 120px);
+  padding-right: 8px;
+}
+.modal-body::-webkit-scrollbar { width: 6px; }
+.modal-body::-webkit-scrollbar-thumb {
+  background: #ff6b00;
+  border-radius: 3px;
+}
+
+/* === Регионы и места === */
+.region {
+  margin: 28px 0 12px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffb300;
+  border-left: 3px solid #ff6b00;
+  padding-left: 10px;
+}
+.place {
+  background: #1c1f25;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: placeIn .45s ease forwards;
+  transition: transform .25s, box-shadow .25s;
+}
+.place:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(255, 107, 0, .18);
+}
+@keyframes placeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.place h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.region-tag {
+  font-size: .75rem;
+  font-weight: 400;
+  color: #8a8f98;
+  margin-left: 8px;
+}
+.place p {
+  margin: 0 0 8px;
+  font-size: .92rem;
+  color: #c2c6cc;
+  line-height: 1.5;
+}
+
+/* === Бейджи уровня === */
+.level {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.level-easy { background: rgba(46, 204, 113, .18); color: #2ecc71; }
+.level-mid  { background: rgba(241, 196, 15, .18); color: #f1c40f; }
+.level-hard { background: rgba(231, 76, 60, .18); color: #e74c3c; }
+
+/* === Сводка по уровням === */
+.levels-summary {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #2a2e36;
+}
+.levels-summary h3 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #ffb300;
+}
+.level-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: cardIn .5s ease forwards;
+}
+@keyframes cardIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+.level-card h4 { margin: 0 0 6px; font-size: 1rem; }
+.level-card p { margin: 0; font-size: .9rem; color: #c2c6cc; }
+.level-card.level-easy { background: rgba(46, 204, 113, .12); border-left: 4px solid #2ecc71; }
+.level-card.level-mid  { background: rgba(241, 196, 15, .12); border-left: 4px solid #f1c40f; }
+.level-card.level-hard { background: rgba(231, 76, 60, .12); border-left: 4px solid #e74c3c; }
